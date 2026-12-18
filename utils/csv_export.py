@@ -10,8 +10,9 @@ def tasks_to_csv_file(tasks: list[tuple]) -> BufferedInputFile:
     buffer = io.StringIO()
     # delimiter=";" — так CSV корректно открывается в русском Excel
     writer = csv.writer(buffer, delimiter=";")
-    writer.writerow(["id", "text", "user", "created_at"])  # заголовки
-    writer.writerows(tasks)
+    writer.writerow(["id", "text", "user", "created_at", "Статус", "Категория"])  # заголовки
+    for task in tasks:
+        writer.writerow(list(task) + ["", ""])
 
     # utf-8-sig добавляет метку BOM, чтобы Excel правильно показал кириллицу
     data = buffer.getvalue().encode("utf-8-sig")
